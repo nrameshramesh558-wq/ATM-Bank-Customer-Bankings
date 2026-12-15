@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATM Bank | Customer Banking</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=20261210-2">
+</head>
+<body>
+<header><div class="brand"><b>A</b> ATM<span>Bank</span></div><small>SECURE SELF-SERVICE BANKING</small></header>
+<main>
+  <section id="loginView" class="login-layout">
+    <div class="intro"><small>WELCOME TO ATM BANK</small><h1>Your money,<br><em>within reach.</em></h1>
+      <p>Manage everyday banking through a simple customer dashboard.</p>
+      <ul><li>✓ Check balances and complete statements</li><li>✓ Deposit, withdraw and transfer funds</li><li>✓ Change your PIN and manage your account</li></ul>
+    </div>
+    <div class="panel login-panel">
+      <form id="loginForm"><small>ACCOUNT ACCESS</small><h2>Sign in</h2><p>Enter your account number and 4-digit PIN.</p>
+        <label for="accountNo">Account number</label><input id="accountNo" maxlength="14" inputmode="numeric" autocomplete="username" placeholder="14-digit account number" required>
+        <label for="pin">4-digit PIN</label><input id="pin" type="password" maxlength="4" inputmode="numeric" autocomplete="current-password" placeholder="Enter your PIN" required>
+        <button class="primary">Sign in →</button><div id="loginMessage" class="message" aria-live="polite"></div>
+        <p class="hint"><button type="button" class="text-button" id="showForgotPin">Forgot PIN?</button></p>
+        <p class="hint">New to ATM Bank? <button type="button" class="text-button" id="showRegister">Create an account</button></p>
+        <p class="hint"><a href="/admin/ui">Administrator access</a></p>
+      </form>
+      <form id="registerForm" class="hidden"><small>NEW CUSTOMER</small><h2>Create account</h2><p>Fill in your details to open an account.</p>
+        <label for="regName">Full name</label><input id="regName" maxlength="60" placeholder="Your full name" required>
+        <label for="regEmail">Email address</label><input id="regEmail" type="email" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._+-]*@gmail\.com" title="Use an email ending in @gmail.com" placeholder="you@gmail.com" autocomplete="email" required>
+        <label for="regMobile">Mobile number</label><input id="regMobile" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="9876543210 or +91 9876543210" required>
+        <label for="regPin">Create 4-digit PIN</label><input id="regPin" type="password" maxlength="4" inputmode="numeric" placeholder="Choose a 4-digit PIN" required>
+        <label for="openingDeposit">Opening deposit (₹)</label><input id="openingDeposit" type="number" min="1" step="0.01" placeholder="Minimum opening deposit" required>
+        <button class="primary">Create account →</button><div id="registerMessage" class="message" aria-live="polite"></div>
+        <p class="hint">Already have an account? <button type="button" class="text-button" id="showLogin">Sign in</button></p>
+      </form>
+      <form id="forgotPinForm" class="hidden">
+        <small>ACCOUNT RECOVERY</small><h2>Reset your PIN</h2>
+        <p>Enter the account details you registered with to set a new 4-digit PIN.</p>
+        <label for="recoveryAccountNo">Account number</label><input id="recoveryAccountNo" maxlength="14" inputmode="numeric" autocomplete="username" placeholder="14-digit account number" required>
+        <label for="recoveryEmail">Registered email address</label><input id="recoveryEmail" type="email" maxlength="120" pattern="[A-Za-z0-9][A-Za-z0-9._+-]*@gmail\.com" title="Use the registered Gmail address ending in @gmail.com" autocomplete="email" placeholder="you@gmail.com" required>
+        <label for="recoveryMobile">Registered mobile number</label><input id="recoveryMobile" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="9876543210 or +91 9876543210" required>
+        <label for="recoveryNewPin">New 4-digit PIN</label><input id="recoveryNewPin" type="password" maxlength="4" inputmode="numeric" autocomplete="new-password" placeholder="Choose a new PIN" required>
+        <label for="recoveryConfirmPin">Confirm new PIN</label><input id="recoveryConfirmPin" type="password" maxlength="4" inputmode="numeric" autocomplete="new-password" placeholder="Re-enter new PIN" required>
+        <button class="primary" type="submit">Reset PIN →</button><div id="forgotPinMessage" class="message" aria-live="polite"></div>
+        <p class="hint">Remembered your PIN? <button type="button" class="text-button" id="backToLogin">Back to sign in</button></p>
+        <p class="recovery-note">Demo recovery verifies your registered email and mobile number. No OTP email or SMS is sent.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="welcome"><div><small>ACCOUNT OVERVIEW</small><h1>Hello, <em id="customerName">Customer</em></h1><p>Account ending <strong id="accountEnding">••••</strong></p></div>
+      <div class="toolbar"><button id="changePinToggle" type="button" class="secondary" aria-expanded="false" aria-controls="changePinPanel">Change PIN</button><button id="logoutBtn" class="secondary">Log out</button></div>
+    </div>
+    <div class="balance"><small>AVAILABLE BALANCE</small><strong>₹ <span id="balance">0.00</span></strong><p>Current account balance</p></div>
+    <h2 class="section-title">Banking services</h2>
+    <div class="grid">
+      <div class="panel"><nav><button class="tab active" data-tab="deposit">Deposit</button><button class="tab" data-tab="withdraw">Withdraw</button><button class="tab" data-tab="transfer">Transfer</button></nav>
+        <form id="transactionForm"><div id="recipientGroup" class="hidden"><label for="recipient">Recipient account number</label><input id="recipient" maxlength="14" inputmode="numeric" placeholder="14-digit account number"></div>
+          <label for="amount">Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required>
+          <button class="primary" id="transactionButton">Deposit funds</button><div id="transactionMessage" class="message" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="panel"><div class="statement-head"><div><small>RECENT ACTIVITY</small><h2>Mini statement</h2></div><button id="refreshBtn" class="link">Refresh ↻</button></div><div id="transactions"><p>No transactions yet.</p></div></div>
+    </div>
+
+    <section class="panel statement-panel"><div class="statement-head"><div><small>ACCOUNT RECORDS</small><h2>Complete transaction history</h2><p id="statementAccountLabel" class="muted">All transactions recorded for this account.</p></div>
+      <div class="toolbar"><button id="printStatementBtn" class="secondary">Print statement</button><button id="downloadPdfBtn" class="primary compact">Download PDF</button></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Date / time</th><th>Transaction</th><th>Related account</th><th>Amount</th><th>Balance after</th></tr></thead><tbody id="statementRows"><tr><td colspan="5">Loading statement…</td></tr></tbody></table></div>
+    </section>
+
+    <section id="changePinPanel" class="panel form-panel hidden"><small>SECURITY SETTINGS</small><h2>Change your PIN</h2><form id="changePinForm" class="inline-form">
+      <div><label for="oldPin">Current PIN</label><input id="oldPin" type="password" maxlength="4" inputmode="numeric" required></div>
+      <div><label for="newPin">New 4-digit PIN</label><input id="newPin" type="password" maxlength="4" inputmode="numeric" required></div>
+      <div><label for="confirmPin">Confirm new PIN</label><input id="confirmPin" type="password" maxlength="4" inputmode="numeric" required></div>
+      <button class="primary compact" type="submit" id="changePinSubmit">Update PIN</button>
+    </form><div id="pinMessage" class="message" aria-live="polite"></div></section>
+
+    <section class="danger-zone"><div><strong>Delete / close your account</strong><p>Account closure is allowed only after the available balance reaches ₹0. Transaction history is retained for audit.</p></div><button id="closeAccountBtn" class="danger">Close account</button></section>
+    <footer>Educational ATM simulation. Always log out when you finish.</footer>
+  </section>
+</main>
+<script src="/static/js/app.js?v=20261210-3"></script>
+</body></html>

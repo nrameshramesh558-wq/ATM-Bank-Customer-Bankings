@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ATM Bank | Admin</title><link rel="stylesheet" href="/static/css/style.css"></head>
+<body>
+<header><div class="brand"><b>A</b> ATM<span>Bank</span></div><small>ADMINISTRATION CONSOLE</small></header>
+<main>
+  <section id="adminLoginView" class="admin-login panel">
+    <small>RESTRICTED ACCESS</small><h1>Administrator sign in</h1><p class="muted">Enter the administrator key configured for this local application.</p>
+    <form id="adminLoginForm"><label for="adminKey">Administrator key</label><input id="adminKey" type="password" autocomplete="current-password" required><button class="primary">Sign in</button><div id="adminLoginMessage" class="message" aria-live="polite"></div></form>
+    <p class="hint"><a href="/ui">← Return to customer banking</a></p>
+  </section>
+
+  <section id="adminView" class="hidden">
+    <div class="welcome"><div><small>ATM BANK OPERATIONS</small><h1>Admin dashboard</h1><p>Monitor customer accounts and banking activity.</p></div><button id="adminLogoutBtn" class="secondary">Log out</button></div>
+    <div class="stats-grid">
+      <div class="stat-card"><small>ACTIVE ACCOUNTS</small><strong id="totalAccounts">0</strong></div>
+      <div class="stat-card"><small>BLOCKED ACCOUNTS</small><strong id="blockedAccounts">0</strong></div>
+      <div class="stat-card"><small>CLOSED ACCOUNTS</small><strong id="closedAccounts">0</strong></div>
+      <div class="stat-card"><small>TOTAL CUSTOMER BALANCE</small><strong>₹ <span id="totalBalance">0.00</span></strong></div>
+    </div>
+
+    <section class="panel admin-accounts-panel"><div class="statement-head"><div><small>CUSTOMER MANAGEMENT</small><h2>Customer accounts</h2></div><button id="adminRefreshBtn" class="secondary">Refresh</button></div>
+      <div class="search-row"><input id="accountSearch" placeholder="Search name, email, mobile or account number"><label class="checkbox-label"><input type="checkbox" id="showClosed"> Include closed accounts</label></div>
+      <div class="table-wrap"><table><thead><tr><th>Account number</th><th>Customer</th><th>Contact</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="accountRows"><tr><td colspan="6">Loading accounts…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel admin-statement-panel hidden" id="customerStatementPanel"><div class="statement-head"><div><small>CUSTOMER RECORDS</small><h2 id="statementTitle">Account statement</h2></div><button id="closeStatementBtn" class="secondary">Close</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Date / time</th><th>Transaction</th><th>Related account</th><th>Amount</th><th>Balance after</th></tr></thead><tbody id="adminStatementRows"></tbody></table></div>
+    </section>
+    <footer>Administrator actions are logged. Closed accounts retain transaction history for audit.</footer>
+  </section>
+</main>
+<script src="/static/js/admin.js"></script>
+</body></html>
